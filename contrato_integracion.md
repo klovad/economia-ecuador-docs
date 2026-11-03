@@ -20,7 +20,16 @@ los cruces entre dominios.
 correspondencia de parroquias 2010→2022): se agrega en empresas-ecuador como semilla +
 migración, y se consume desde el otro repo. Nunca se crea una copia local.
 
-## 2. No inferir atributos
+## 2. Ninguna llave NULL en los hechos
+
+Un hecho nunca tiene una llave NULL. Si una fuente publica un dato geográfico o de
+clasificación que no se puede resolver, por ejemplo un cantón que la fuente declara "NO
+TIENE" o un nombre ambiguo, el hecho apunta a una dimensión que guarda el valor literal y
+un **estado explícito** de la resolución (patrón `empresas.dim_ubicacion_reportada`,
+decisión E10 de empresas-ecuador). Solo puede quedar NULL una **medida** que la fuente no
+publica, con su comentario.
+
+## 2b. No inferir atributos
 
 Un atributo descriptivo se toma **de la fuente** o no existe. Por ejemplo, el tipo de
 contribuyente sale de `TIPO_CONTRIBUYENTE` del SRI, no del tercer dígito del RUC. Si una
