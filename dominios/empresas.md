@@ -1,0 +1,50 @@
+# Dominio empresas
+
+**Repo:** [`empresas-ecuador`](../../empresas-ecuador). Ahí están el detalle y el estado
+vigente: `docs/fuentes_datos.md`, `docs/architecture.md`, `docs/roadmap.md`.
+
+Esquemas: `meta_empresas` y `staging_empresas` (internos), `empresas` y `ref` (consumo).
+Además de empresas, ese repo es **dueño de las dimensiones comunes** (`ref`): fecha, DPA
+provincia/cantón/parroquia, alias geográficos, CIIU 4.0 en todos sus niveles, CICN y el
+puente CIIU↔CICN.
+
+## Qué ofrece a otros dominios
+
+| Objeto | Uso típico desde otro dominio |
+|---|---|
+| `ref.*` | Toda geografía, actividad y fecha |
+| `empresas.dim_contribuyente` | Catastro RUC completo del SRI, SCD2, con `tipo_contribuyente` literal de la fuente (`PERSONA NATURAL` / `SOCIEDAD`) |
+| `empresas.vw_contribuyentes_canton` | Densidad empresarial por cantón × sección CIIU |
+| Hechos futuros | Estados financieros anuales (Supercias), recaudación y contribuyentes por mes (SRI), contratos públicos (SERCOP) |
+
+## Fuentes (resumen)
+
+En orden de prioridad:
+
+1. SRI catastro RUC;
+2. Supercias ranking BI (2008–2025);
+3. Supercias directorio de compañías;
+4. SRI recaudación, activos, inscripciones y cierres;
+5. SERCOP OCDS;
+6. en la fase 2: SRI ventas (Form. 104), INEC REEM y ENESEM, crédito CFN y MAG.
+
+Fuera del dominio:
+
+- el VAB cantonal del BCE va a [macro](macro.md);
+- el volumen de crédito por actividad va a benchmark-bancos.
+
+## Convenciones de las tablas de fuentes
+
+Las tablas de `dominios/*.md` usan:
+
+- **D** = descarga directa con URL predecible;
+- **CKAN** = API de datosabiertos.gob.ec (`/api/3/action/package_show`);
+- **JS** = la página carga por JavaScript y requiere Playwright;
+- **⚠️** = no verificado el día del levantamiento.
+
+Prioridades:
+
+- **P1** MVP;
+- **P2** segunda fase;
+- **P3** después;
+- **✗** no automatizable o sin datos abiertos.
