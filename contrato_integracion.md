@@ -12,7 +12,7 @@ los cruces entre dominios.
 | Cantón | `codigo_inec` | CHAR(4), DPA 2022 | `ref.dim_canton`; bancos: `marts.dim_canton.codigo_inec` |
 | Parroquia | `codigo_inec` | CHAR(6), DPA 2022 | `ref.dim_parroquia` |
 | Nombre geográfico → código | — | — | `ref.alias_geografia` (se agregan alias en empresas-ecuador) |
-| Actividad económica | `ciiu_codigo` | TEXT, CIIU 4.0 nacional, cualquier nivel (`A`, `A01`, ..., `A014601`) | `ref.dim_actividad` |
+| Actividad económica | `ciiu_codigo` | TEXT sin punto, CIIU 4.0 nacional, cualquier nivel (`A`, `A01`, ..., `A014601`) | `ref.dim_actividad`. Base INEC; los códigos que una fuente usa y el INEC no publica se registran con `origen` de esa fuente (`es_ciiu = false` para pseudo-códigos como el V030000 del SRI) |
 | Industria de cuentas nacionales | `cicn_codigo` | TEXT | `ref.dim_industria_cn` + `ref.puente_ciiu_cicn` |
 | Contribuyente / empresa | `ruc` | CHAR(13) | `empresas.dim_contribuyente`; bancos: `marts.dim_entidad.ruc` |
 
