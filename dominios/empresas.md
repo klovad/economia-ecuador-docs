@@ -15,7 +15,9 @@ puente CIIU↔CICN.
 | `ref.*` | Toda geografía, actividad y fecha |
 | `empresas.dim_contribuyente` | Catastro RUC completo del SRI, SCD2, con `tipo_contribuyente` literal de la fuente (`PERSONA NATURAL` / `SOCIEDAD`) |
 | `empresas.vw_contribuyentes_canton` | Densidad empresarial por cantón × sección CIIU |
-| Hechos futuros | Estados financieros anuales (Supercias), recaudación y contribuyentes por mes (SRI), contratos públicos (SERCOP) |
+| `empresas.dim_compania`, `empresas.fact_estado_financiero_anual` | Compañías de Supercias (llave: expediente; RUC no único) y sus estados financieros anuales en USD, 2008–2025 |
+| `empresas.vw_indicador_financiero_anual` | ROE, ROA, margen neto, apalancamiento y otros ratios con una sola definición |
+| Hechos futuros | Recaudación y contribuyentes por mes (SRI), contratos públicos (SERCOP) |
 
 ## Fuentes (resumen)
 
