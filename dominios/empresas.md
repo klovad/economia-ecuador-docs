@@ -17,7 +17,9 @@ puente CIIU↔CICN.
 | `empresas.vw_contribuyentes_canton` | Densidad empresarial por cantón × sección CIIU |
 | `empresas.dim_compania`, `empresas.fact_estado_financiero_anual` | Compañías de Supercias (llave: expediente; RUC no único) y sus estados financieros anuales en USD, 2008–2025 |
 | `empresas.vw_indicador_financiero_anual` | ROE, ROA, margen neto, apalancamiento y otros ratios con una sola definición |
-| Hechos futuros | Recaudación y contribuyentes por mes (SRI), contratos públicos (SERCOP) |
+| `empresas.fact_recaudacion_mes`, `fact_contribuyentes_activos_mes`, `fact_movimiento_ruc_mes` | Recaudación, RUC activos, inscripciones y cierres por mes (SRI 2017–) con ubicación reportada |
+| `empresas.fact_adjudicacion`, `dim_parte_contratacion` | Compras públicas por proveedor y comprador (SERCOP 2015–), unión por RUC |
+| `empresas.dim_ubicacion_reportada` | Ubicación tal como la publica cada fuente, con estado explícito: patrón para no dejar llaves NULL (G12) |
 
 ## Fuentes (resumen)
 

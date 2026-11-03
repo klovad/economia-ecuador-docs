@@ -17,7 +17,7 @@ esquemas (`arquitectura_global.md`).
 | Repo | Dominio | Estado (2026-11-02) | Esquemas de consumo |
 |---|---|---|---|
 | [`benchmark-bancos`](../benchmark-bancos) | Sistema financiero: cartera, depósitos, tasas, EEFF | En producción; actualización semanal | `marts` |
-| [`empresas-ecuador`](../empresas-ecuador) | Empresas + **dimensiones comunes (`ref`)** | `ref` cargado (DPA 2026, CIIU INEC); catastro RUC del SRI (7,18 M RUC) y ranking de Supercias (1,68 M estados financieros 2008–2025) | `empresas`, `ref` |
+| [`empresas-ecuador`](../empresas-ecuador) | Empresas + **dimensiones comunes (`ref`)** | `ref` cargado (DPA 2026, CIIU INEC); fase 1 completa: catastro RUC y series mensuales del SRI, ranking y directorio de Supercias, compras públicas de SERCOP | `empresas`, `ref` |
 | `hogares-ecuador` | Personas y hogares | Planificado: [`dominios/hogares.md`](dominios/hogares.md) | `hogares` |
 | `macro-ecuador` | Cuentas nacionales, MIP, sector externo, fiscal | Planificado: [`dominios/macro.md`](dominios/macro.md) | `macro` |
 | `asistente-economico` | LLM sobre todos los warehouses | Planificado: [`dominios/llm.md`](dominios/llm.md) | `llm` |
