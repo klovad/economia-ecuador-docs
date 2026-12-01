@@ -13,9 +13,9 @@ directamente. ⚠️ = no confirmado.
 | P1 | **IMAEc** (sucesor del IDEAC) | `contenido.bce.fin.ec/imaec/` → `/imaec-cuadros-de-resultados/` | Actividad mensual por sectores (mayo-2026: +1,6% interanual) | Mensual (~t+50) | JS → D |
 | P1 | **TOU y MIP** (CN Anuales) | `contenido.bce.fin.ec/cuentas-nacionales-anuales/` | TOU, Cuadro Económico Integrado, MIP, Matriz Empleo-Ingresos, Matriz de Contabilidad Social | Anual (provisional → semidefinitiva → definitiva) | JS → D |
 | P1 | **VAB cantonal y provincial** (CN Regionales) | `contenido.bce.fin.ec/cuadros-de-resultados-cuentas-nacionales-anuales-regionales/` (p. ej. `.../regionales/cantonales/corrientes_2024_cant_p.xlsx`) | VAB por rama: unas 14 cantonales, unas 47 provinciales; 2007–2024p | Anual (~2 años de rezago) | D (Excel de reporte) |
-| P1 | IPC (INEC) | `ecuadorencifras.gob.ec/indice-de-precios-al-consumidor-ipc/` | Inflación, deflactor | Mensual | D |
-| P2 | Sector externo (BCE) | `/balanza-de-pagos/`, `/deuda-externa/`, `/inversion-directa/`, `/comercio-exterior/` | Balanza de pagos MBP6, deuda, IED por rama y país | Trimestral | JS → D |
-| P2 | Sector monetario (BCE) | `/estadisticas-del-sector-monetario-d-2/` | Panoramas monetarios, volumen de crédito por segmento y actividad | Mensual | D |
+| — | IPC (INEC) | Lo carga **hogares-ecuador** (G13): leer `hogares.fact_ipc_indice_mes` | Inflación, deflactor | Mensual | No se carga aquí |
+| — | Sector externo (BCE) | Lo carga **banco-central-ecuador** (G14): leer `banco_central.*` | Balanza de pagos, PII, deuda externa, IED, tipo de cambio real | Trimestral / mensual | No se carga aquí |
+| — | Sector monetario (BCE) | Reservas, panoramas y oferta monetaria → **banco-central-ecuador** (G14); tasas y volumen de crédito → **benchmark-bancos** (G10) | | | No se carga aquí |
 | P2 | Fiscal (MEF) | `finanzas.gob.ec/estadisticas-fiscales/` (WordPress `/wp-content/uploads/AAAA/MM/`) | SPNF y PGE (MEFP 2014), ejecución presupuestaria, deuda pública | Mensual | requests + BeautifulSoup |
 | P2 | Petróleo | BCE `/estadisticas-de-petroleo-y-minas/`; FRED `DCOILWTICO`, `DCOILBRENTEU`; EIA v2 | Producción, exportaciones, precio de la cesta | Mensual / diaria | D / API |
 | P2 | IEM (BCE) | `contenido.bce.fin.ec/iem-publicaciones/` | Compendio mensual | Mensual | Respaldo; frágil para ETL |
@@ -59,7 +59,7 @@ Esquema de consumo `macro` (internos `meta_macro` y `staging_macro`).
 | `fact_imaec_mes` | mes × sector |
 | `fact_vab_cantonal_anual` | cantón × rama × año × `estado_cifra` |
 | `fact_mip_*` | industria × industria × año MIP |
-| `fact_fiscal_mes`, `fact_externo_trimestre`, `fact_precio_petroleo_mes` | según fuente |
+| `fact_fiscal_mes`, `fact_precio_petroleo_mes` | según fuente (el sector externo es de `banco_central`, G14) |
 
 Todas llevan `estado_cifra` y `fecha_publicacion`, más una vista con el último dato
 vigente.

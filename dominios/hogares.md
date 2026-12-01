@@ -14,7 +14,7 @@ cabeceras reales de los CSV de BCE, MIES e IESS). Abreviaturas y convenciones co
 | P1 | **Bonos y pensiones** (MIES/MTDH) | CKAN org `ministerio-de-inclusion-economica-y-social` (p. ej. `mtdh-datos-abiertos-tercer-trimestre-2026-bonos-y-pensiones`) | BDH, Mis Mejores Años, discapacidad; edad, sexo, etnia | Beneficiario anonimizado; parroquia | Mensual, publicado por trimestre; sep-2026 | CKAN | `idprov17/idcant17/idparr17` **sin ceros a la izquierda** |
 | P1 | **Registro Social** | CKAN `urs_hogares_2026` (`hogares_rs18.csv`) | Vivienda, servicios, hogares, núcleos, personas | Parroquia | Anual o irregular | CKAN | Sí |
 | P1 | **Canasta familiar básica + IPC** (INEC) | `/canasta-familiar-basica-de-consumo-cfbc/` (`Inflacion/canastas/2026/septiembre/Tabulados_CFBC_CSV.zip`); `/indice-de-precios-al-consumidor-ipc/` | Costo de la canasta básica y vital, cobertura, IPC por división | Nacional y ciudades | Mensual; sep-2026 | D (mes en minúscula) | Ciudad |
-| P1 | Salario básico unificado | Acuerdo MDT-2025-195: USD 482 (2026), 470 (2025) | SBU | Nacional | Anual | Semilla manual | — |
+| P1 | Salario básico unificado (BCE, IEM cuadro 4.2.2; fuente: Ministerio de Trabajo) | `contenido.bce.fin.ec/documentos/PublicacionesNotas/Catalogo/IEMensual/m{NNNN}/IEM-422-e.xlsx` | SBU, décimo tercero y décimo cuarto | Nacional, mes | Mensual; oct-2026 | D (Excel de reporte; varias ediciones para la historia) | — |
 | P1 | Proyecciones de población rev. 2025 (INEC) | `/proyecciones-poblacionales/` (`Tabulados_Estimacion_Proyeccion_v2.xlsx`) | Población por sexo, edad y área | Cantón | Esporádica | D (Excel) | Sí |
 | P2 | ENEMDU mensual y trimestral | `.../EMPLEO/{AAAA}/{Mes}_{AAAA}/2_BDD_DATOS_ABIERTOS_ENEMDU_{AAAA}_{MM}_CSV.zip` | Mercado laboral | Persona | Mensual; **may-2026 (atrasada)** | D (mes en español) | Sí |
 | P2 | ENIGHUR 2024-2025 | `.../Estadisticas_Sociales/enighur/2024-2025/DATOS_ABIERTOS_ENIGHUR_v1.zip` | Ingresos y gastos (CCIF); 41.184 viviendas | Hogar, persona, ítem | Cada ~10 años | D (carga única) | Sí |
@@ -64,3 +64,32 @@ oficial, no recalcular expansiones.
 4. **DPA:** las parroquias cambiaron entre 2010 y 2022. Las correspondencias van en `ref`
    (pedirlas en empresas-ecuador).
 5. **Formatos:** separadores `|` y `;`, coma decimal, latin-1 o UTF-8 con BOM.
+
+## Hallazgos del perfil (2026-11-30)
+
+El detalle está en `../hogares-ecuador/docs/fuentes/`. Corrigen lo levantado el 2026-11-02:
+
+- **Remesas:** el grano es **mensual** (se publica cada trimestre) y el archivo solo trae desde 2025-01. Las parroquias urbanas vienen separadas.
+- **MIES/MTDH:** no trae identificador ni **monto**; hay que agregarlo al cargar. El prefijo del archivo y el slug del paquete cambian con el nombre del ministerio, así que se descubren por la API de CKAN.
+- **Registro Social:** `hogares_rs18.csv` es un **cubo agregado por parroquia** (2,8 M celdas), no un microdato. Las parroquias urbanas vienen agregadas en la cabecera.
+- **Canasta:** la CFBC 2026 reemplaza a la CFB de 1982 y la serie no es comparable desde julio de 2026. El CSV es un reporte, con punto decimal.
+- **Proyecciones:** la ruta vigente es "revision_2024_areas" y la hoja 3.4 trae cantón × edad × área × sexo, 2010–2035, al 30 de junio.
+- **IPC:** desde julio de 2026 la base es **julio 2025 – junio 2026 = 100** (CCIF 2018) y la historia viene empalmada. Las páginas `/indice-de-precios-al-consumidor-{AAAA}/` traen enlaces directos: ponderaciones e índices por **producto × ciudad** (348 productos, 12 dominios; los índices por producto existen solo desde jul-2026), una serie empalmada hasta clase desde 2005, el índice general desde 1969 y los coeficientes de empalme. Los precios por establecimiento no son públicos. El dueño (hogares o macro) está por decidir.
+- **SBU:** fuente estatal, **BCE IEM cuadro 4.2.2** (fuente declarada: Ministerio de Trabajo; las notas al pie citan el Registro Oficial). La serie mensual 2002–2026 se arma con varias ediciones (`IEM/m{NNNN}/IEM-422-e.xlsx`), coincide donde las ediciones se superponen y no tiene huecos. Va en un hecho, `fact_salario_mes`, no en una dimensión. 2002–2006 están "en proceso de unificación". No se usa prensa.
+- **Censo 2022 cantonal:** la base de personas pesa 4,3 GB y la geografía llega hasta cantón. Se propone cargar agregados.
+- **Pedidos a `ref`:** las parroquias `140157`, `170202`, `170203`, `011551` y `230200`, y una `ref.dim_pais` compartida con macro.
+
+## Hito: fase 1 implementada (2026-11-30)
+
+Modelo aprobado con D1–D5 y cargado en `hogares` (`../hogares-ecuador/docs/fuentes_datos.md`). El detalle vigente vive en el repo. Lo que afecta a otros repos:
+
+- **Pedidos a empresas-ecuador (`ref`):**
+  - correspondencias de 8 códigos de parroquia sin equivalente en la DPA 2026: `011551`, `100300`, `130400`, `140157`, `170202`, `170203`, `220254`, `230200`;
+  - `ref.dim_pais` + `ref.alias_pais` (pedido conjunto con banco_central);
+  - `ref.dim_fecha` desde 1969 (IPC general y canasta anteriores a 2000).
+- **Para leer desde otros dominios:**
+  - deflactor: `hogares.fact_ipc_indice_mes` (G13);
+  - denominador per cápita: `hogares.vw_poblacion_canton_anio`;
+  - cruces por cantón: `hogares.vw_remesas_canton_mes` y `hogares.vw_transferencias_canton_mes`;
+  - indicadores de pobreza y empleo: `hogares.vw_indicador_vigente`.
+

@@ -18,8 +18,9 @@ esquemas (`arquitectura_global.md`).
 |---|---|---|---|
 | [`benchmark-bancos`](../benchmark-bancos) | Sistema financiero: cartera, depósitos, tasas, EEFF | En producción; actualización semanal | `marts` |
 | [`empresas-ecuador`](../empresas-ecuador) | Empresas + **dimensiones comunes (`ref`)** | `ref` cargado (DPA 2026, CIIU INEC); fase 1 completa: catastro RUC y series mensuales del SRI, ranking y directorio de Supercias, compras públicas de SERCOP | `empresas`, `ref` |
-| `hogares-ecuador` | Personas y hogares | Planificado: [`dominios/hogares.md`](dominios/hogares.md) | `hogares` |
-| `macro-ecuador` | Cuentas nacionales, MIP, sector externo, fiscal | Planificado: [`dominios/macro.md`](dominios/macro.md) | `macro` |
+| [`hogares-ecuador`](../hogares-ecuador) | Personas y hogares | Esqueleto y `sql/01` aplicados; fuentes P1 perfiladas; fase 1 implementada (2026-11-30): población, remesas, bonos MIES, Registro Social, SBU (IEM), canasta, **IPC (G13)**, ENEMDU anual y diciembre con indicadores, censo 2022 agregado. Pendiente: pedidos a `ref` (`docs/roadmap.md`) | `hogares` |
+| `macro-ecuador` | Cuentas nacionales, IMAEc, MIP, fiscal, petróleo | Planificado: [`dominios/macro.md`](dominios/macro.md) | `macro` |
+| [`banco-central-ecuador`](../banco-central-ecuador) | El BCE como agente (reservas, panoramas, oferta monetaria) y el país frente al resto del mundo (balanza de pagos, deuda externa, IED) | Dominio **aprobado** (G14, 2026-11-30); esqueleto y `sql/01` aplicados; fuentes P1 y P2 perfiladas; modelo en `docs/modelo.md` | `banco_central` |
 | `asistente-economico` | LLM sobre todos los warehouses | Planificado: [`dominios/llm.md`](dominios/llm.md) | `llm` |
 
 ## Documentos

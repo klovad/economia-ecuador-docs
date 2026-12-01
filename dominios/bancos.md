@@ -22,3 +22,8 @@ semanal. Se analiza en [`benchmark-analisis`](../../benchmark-analisis), que sol
   aparecen dos cosas: `marts.dim_canton` conserva `9001` LAS GOLONDRINAS, de la DPA 2012
   (ya no existe), y no tiene el cantón nuevo `1413` SEVILLA DON BOSCO (Morona Santiago).
   Detalle en `empresas-ecuador/docs/fuentes/inec_dpa.md`.
+- **Pendiente para bancos (2026-11-03):** documentar qué cantón representa la cartera de
+  CAPCOL y SEPS (¿oficina que registra el crédito o domicilio del deudor?). El primer cruce
+  con empresas (`empresas-ecuador/docs/analisis/cruce_bancos_canton.md`) muestra cantones
+  amazónicos con 200 o más sociedades y casi cero cartera productiva, lo que sugiere que es
+  el de la oficina.
