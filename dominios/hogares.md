@@ -85,7 +85,7 @@ Modelo aprobado con D1–D5 y cargado en `hogares` (`../hogares-ecuador/docs/fue
 
 - **Pedidos a empresas-ecuador (`ref`):**
   - ~~correspondencias de 8 códigos de parroquia~~ **atendido (2026-12-05):** `ref.correspondencia_dpa` (E13) resuelve 5; hogares las usa desde `sql/11`. `100300`, `130400` y `230200` (ENEMDU) no son parroquias en ningún clasificador del INEC y siguen sin equivalente;
-  - `ref.dim_pais` + `ref.alias_pais`: ya en `ref`; falta que hogares enlace las remesas por país;
+  - ~~`ref.dim_pais` + `ref.alias_pais`~~ **atendido:** las remesas se enlazan por código ISO numérico (`hogares.dim_pais_reportado`, `vw_remesas_pais_mes`). `736` SUDÁN y `689` KOSOVO no están en `ref`;
   - ~~`ref.dim_fecha` desde 1969~~ **atendido:** empieza en 1927. El IPC general desde 1969 ya está en `hogares.fact_ipc_indice_mes` (2026-12-16); la canasta 1982–1999 sigue en staging.
 - **Para leer desde otros dominios:**
   - deflactor: `hogares.fact_ipc_indice_mes` (G13; índice general nacional desde 1969, `serie = 'GENERAL_HISTORICA'`);
