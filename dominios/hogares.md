@@ -77,18 +77,18 @@ El detalle está en `../hogares-ecuador/docs/fuentes/`. Corrigen lo levantado el
 - **IPC:** desde julio de 2026 la base es **julio 2025 – junio 2026 = 100** (CCIF 2018) y la historia viene empalmada. Las páginas `/indice-de-precios-al-consumidor-{AAAA}/` traen enlaces directos: ponderaciones e índices por **producto × ciudad** (348 productos, 12 dominios; los índices por producto existen solo desde jul-2026), una serie empalmada hasta clase desde 2005, el índice general desde 1969 y los coeficientes de empalme. Los precios por establecimiento no son públicos. El dueño (hogares o macro) está por decidir.
 - **SBU:** fuente estatal, **BCE IEM cuadro 4.2.2** (fuente declarada: Ministerio de Trabajo; las notas al pie citan el Registro Oficial). La serie mensual 2002–2026 se arma con varias ediciones (`IEM/m{NNNN}/IEM-422-e.xlsx`), coincide donde las ediciones se superponen y no tiene huecos. Va en un hecho, `fact_salario_mes`, no en una dimensión. 2002–2006 están "en proceso de unificación". No se usa prensa.
 - **Censo 2022 cantonal:** la base de personas pesa 4,3 GB y la geografía llega hasta cantón. Se propone cargar agregados.
-- **Pedidos a `ref`:** las parroquias `140157`, `170202`, `170203`, `011551` y `230200`, y una `ref.dim_pais` compartida con macro.
+- **Pedidos a `ref`:** las parroquias `140157`, `170202`, `170203`, `011551` y `230200`, y una `ref.dim_pais` compartida con macro. (Estado actualizado en el hito de abajo.)
 
 ## Hito: fase 1 implementada (2026-11-30)
 
 Modelo aprobado con D1–D5 y cargado en `hogares` (`../hogares-ecuador/docs/fuentes_datos.md`). El detalle vigente vive en el repo. Lo que afecta a otros repos:
 
 - **Pedidos a empresas-ecuador (`ref`):**
-  - correspondencias de 8 códigos de parroquia sin equivalente en la DPA 2026: `011551`, `100300`, `130400`, `140157`, `170202`, `170203`, `220254`, `230200`;
-  - `ref.dim_pais` + `ref.alias_pais` (pedido conjunto con banco_central);
-  - `ref.dim_fecha` desde 1969 (IPC general y canasta anteriores a 2000).
+  - ~~correspondencias de 8 códigos de parroquia~~ **atendido (2026-12-05):** `ref.correspondencia_dpa` (E13) resuelve 5; hogares las usa desde `sql/11`. `100300`, `130400` y `230200` (ENEMDU) no son parroquias en ningún clasificador del INEC y siguen sin equivalente;
+  - `ref.dim_pais` + `ref.alias_pais`: ya en `ref`; falta que hogares enlace las remesas por país;
+  - ~~`ref.dim_fecha` desde 1969~~ **atendido:** empieza en 1927. El IPC general desde 1969 ya está en `hogares.fact_ipc_indice_mes` (2026-12-16); la canasta 1982–1999 sigue en staging.
 - **Para leer desde otros dominios:**
-  - deflactor: `hogares.fact_ipc_indice_mes` (G13);
+  - deflactor: `hogares.fact_ipc_indice_mes` (G13; índice general nacional desde 1969, `serie = 'GENERAL_HISTORICA'`);
   - denominador per cápita: `hogares.vw_poblacion_canton_anio`;
   - cruces por cantón: `hogares.vw_remesas_canton_mes` y `hogares.vw_transferencias_canton_mes`;
   - indicadores de pobreza y empleo: `hogares.vw_indicador_vigente`.
