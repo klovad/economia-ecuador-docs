@@ -21,6 +21,7 @@ esquemas (`arquitectura_global.md`).
 | [`hogares-ecuador`](../hogares-ecuador) | Personas y hogares | Esqueleto y `sql/01` aplicados; fuentes P1 perfiladas; fase 1 implementada (2026-11-30): población, remesas, bonos MIES, Registro Social, SBU (IEM), canasta, **IPC (G13)**, ENEMDU anual y diciembre con indicadores, censo 2022 agregado. Pendiente: pedidos a `ref` (`docs/roadmap.md`) | `hogares` |
 | `macro-ecuador` | Cuentas nacionales, IMAEc, MIP, fiscal, petróleo | Planificado: [`dominios/macro.md`](dominios/macro.md) | `macro` |
 | [`banco-central-ecuador`](../banco-central-ecuador) | El BCE como agente (reservas, panoramas, oferta monetaria) y el país frente al resto del mundo (balanza de pagos, deuda externa, IED) | Dominio **aprobado** (G14, 2026-11-30); esqueleto y `sql/01` aplicados; fuentes P1 y P2 perfiladas; modelo en `docs/modelo.md` | `banco_central` |
+| [`pagos-ecuador`](../pagos-ecuador) | Sistemas de pago del BCE (SPI, CCE, SCI, CCC, SPL) y pago directo | Dominio creado (G15, 2026-12-16); cargados SPI diario por sector ordenante y beneficiario desde 2002 (con rechazos), pago directo anual 2015–2024, CCE mensual e indicadores del portal; modelo en `docs/architecture.md` | `pagos` |
 | `asistente-economico` | LLM sobre todos los warehouses | Planificado: [`dominios/llm.md`](dominios/llm.md) | `llm` |
 
 ## Documentos
