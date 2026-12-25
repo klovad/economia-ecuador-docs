@@ -12,7 +12,8 @@ puente CIIU↔CICN.
 
 | Objeto | Uso típico desde otro dominio |
 |---|---|
-| `ref.*` | Toda geografía, actividad y fecha |
+| `ref.*` | Toda geografía, actividad, fecha (desde 1927), país (`dim_pais`, `alias_pais`) y el puente de ramas del BCE a CIIU (`puente_rama_bce_ciiu`) |
+| `ref.correspondencia_dpa` | Códigos de parroquia de versiones anteriores de la DPA → parroquia vigente, solo con evidencia del INEC (E13 de empresas-ecuador) |
 | `empresas.dim_contribuyente` | Catastro RUC completo del SRI, SCD2, con `tipo_contribuyente` literal de la fuente (`PERSONA NATURAL` / `SOCIEDAD`) |
 | `empresas.vw_contribuyentes_canton` | Densidad empresarial por cantón × sección CIIU |
 | `empresas.dim_compania`, `empresas.fact_estado_financiero_anual` | Compañías de Supercias (llave: expediente; RUC no único) y sus estados financieros anuales en USD, 2008–2025 |
@@ -34,7 +35,7 @@ En orden de prioridad:
 
 Fuera del dominio:
 
-- el VAB cantonal del BCE va a [macro](macro.md);
+- el VAB cantonal del BCE va a [produccion](produccion.md);
 - el volumen de crédito por actividad va a benchmark-bancos.
 
 ## Convenciones de las tablas de fuentes

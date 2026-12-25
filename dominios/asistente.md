@@ -1,7 +1,9 @@
-# Asistente LLM sobre los warehouses: traspaso
+# Asistente LLM sobre los datos del ecosistema: traspaso
+
+**No tiene esquema propio** (G16): lee las vistas `<dominio>.vw_*` de cada dominio.
 
 Objetivo: un LLM open source que responda preguntas sobre la situación del país usando
-benchmark-bancos, empresas-ecuador (empresas + `ref`) y los repos de hogares y macro.
+los dominios del ecosistema (`README.md`).
 
 ## Arquitectura recomendada: agente + capa semántica
 
@@ -16,7 +18,7 @@ Herramientas del servidor MCP:
 
 - `buscar_metricas`: búsqueda vectorial sobre métricas y glosario, con pgvector;
 - `consultar_metrica`: SQL generado por la capa semántica;
-- `sql_libre`: solo sobre el esquema `llm`, con `statement_timeout`;
+- `sql_libre`: solo sobre las vistas autorizadas de cada dominio, con `statement_timeout`;
 - `buscar_documentos`: RAG sobre PDFs.
 
 Como base del servidor sirven Postgres MCP Pro o MCP Toolbox for Databases, siempre con un
@@ -42,7 +44,7 @@ Son obligatorias en todos los repos (`contrato_integracion.md`):
    cobertura.
 3. Métricas canónicas versionadas (semantic models de dbt), con sinónimos.
 4. `estado_cifra` y `fecha_publicacion` en todo hecho revisable.
-5. Esquema `llm` con vistas anchas por tema: un grano por vista, sin joins, con
+5. Vistas anchas por tema en su propio esquema (`<dominio>.vw_*`): un grano por vista, sin joins, con
    variaciones ya calculadas.
 6. Un glosario de términos locales (SPNF, cesta Oriente/Napo, RUC, CIIU...).
 7. Un banco de 50 a 100 pares pregunta → SQL validados, que sirve de few-shot y de
@@ -52,3 +54,10 @@ Son obligatorias en todos los repos (`contrato_integracion.md`):
 
 En un repo propio (p. ej. `asistente-economico`) que solo lee. Se conecta a la base
 compartida con un rol de solo lectura y nunca escribe en ella.
+
+## Permisos
+
+El rol del asistente recibe `SELECT` vista por vista, no sobre esquemas completos. Quedan
+fuera los datos personales (`empresas.hist_representante_compania`) y los microdatos de
+encuestas (`hogares.fact_enemdu_persona`, `hogares.fact_enemdu_hogar`): responde con los
+agregados oficiales.

@@ -1,4 +1,9 @@
-# Dominio macro: traspaso
+# Dominio producción: traspaso
+
+**Planificado.** Junto con [gobierno](gobierno.md) reemplaza al antiguo dominio `macro`
+(G17). Mide lo que produce el país: cuentas nacionales, actividad mensual, relaciones
+entre industrias, valor agregado por cantón y petróleo. Es el dueño del PIB: los demás
+dominios lo leen de aquí para sus razones sobre el PIB.
 
 Levantamiento al **2026-11-02**. El portal del BCE migró a `contenido.bce.fin.ec`; las
 URLs antiguas `.../home1/estadisticas/...jsp` dan 404. Las páginas internas cargan los
@@ -16,7 +21,6 @@ directamente. ⚠️ = no confirmado.
 | — | IPC (INEC) | Lo carga **hogares-ecuador** (G13): leer `hogares.fact_ipc_indice_mes` | Inflación, deflactor | Mensual | No se carga aquí |
 | — | Sector externo (BCE) | Lo carga **banco-central-ecuador** (G14): leer `banco_central.*` | Balanza de pagos, PII, deuda externa, IED, tipo de cambio real | Trimestral / mensual | No se carga aquí |
 | — | Sector monetario (BCE) | Reservas, panoramas y oferta monetaria → **banco-central-ecuador** (G14); tasas y volumen de crédito → **benchmark-bancos** (G10) | | | No se carga aquí |
-| P2 | Fiscal (MEF) | `finanzas.gob.ec/estadisticas-fiscales/` (WordPress `/wp-content/uploads/AAAA/MM/`) | SPNF y PGE (MEFP 2014), ejecución presupuestaria, deuda pública | Mensual | requests + BeautifulSoup |
 | P2 | Petróleo | BCE `/estadisticas-de-petroleo-y-minas/`; FRED `DCOILWTICO`, `DCOILBRENTEU`; EIA v2 | Producción, exportaciones, precio de la cesta | Mensual / diaria | D / API |
 | P2 | IEM (BCE) | `contenido.bce.fin.ec/iem-publicaciones/` | Compendio mensual | Mensual | Respaldo; frágil para ETL |
 | P3 | Banco Mundial WDI | `api.worldbank.org/v2/country/ECU/indicator/{id}?format=json` (`wbgapi`) | Comparables anuales | Anual | API sin clave |
@@ -36,22 +40,23 @@ directamente. ⚠️ = no confirmado.
   4. Tablas `fact_mip_coef_tecnico` y `fact_mip_leontief` (`industria_origen`,
      `industria_destino`, `anio_mip`, `coef`).
   5. Multiplicadores y encadenamientos hacia atrás y hacia adelante.
-- Usar `ref.dim_industria_cn` y `ref.puente_ciiu_cicn` de empresas-ecuador para bajar a
+- Usar `dim_industria_cn` y `puente_ciiu_cicn` para bajar a
   CIIU y cruzar con los estados financieros por empresa.
 
 ## Empate de clasificaciones
 
 - El BCE usa la **CICN**, que agrega CIIU rev4 (y CPCN para productos). La tabla de
-  correspondencia está en el documento metodológico. Si cambia, se actualiza
-  `ref.puente_ciiu_cicn` **en empresas-ecuador**.
-- Las ramas regionales y del IMAEc van en `ref.dim_industria_cn.cicn_agregado`.
+  correspondencia está en el documento metodológico y se carga en `puente_ciiu_cicn`.
+- `dim_industria_cn` y `puente_ciiu_cicn` son de este dominio (G18). Hoy existen vacías en
+  `ref`; se crean en `produccion` y se retiran de `ref` al crear el repo.
+- Las ramas regionales y del IMAEc van en `dim_industria_cn.cicn_agregado`.
 - Los segmentos de crédito de la JPRF dependen de destino y tamaño, no de actividad: no
   mapearlos a industrias. El cruce crédito × actividad se hace con el volumen de crédito
   por actividad (sección o división CIIU).
 
 ## Modelo sugerido
 
-Esquema de consumo `macro` (internos `meta_macro` y `staging_macro`).
+Esquema de consumo `produccion` (internos `meta_produccion` y `staging_produccion`).
 
 | Tabla | Grano |
 |---|---|
@@ -59,7 +64,7 @@ Esquema de consumo `macro` (internos `meta_macro` y `staging_macro`).
 | `fact_imaec_mes` | mes × sector |
 | `fact_vab_cantonal_anual` | cantón × rama × año × `estado_cifra` |
 | `fact_mip_*` | industria × industria × año MIP |
-| `fact_fiscal_mes`, `fact_precio_petroleo_mes` | según fuente (el sector externo es de `banco_central`, G14) |
+| `fact_petroleo_mes` | según fuente: producción y precio (las exportaciones son de `banco_central`, G14) |
 
 Todas llevan `estado_cifra` y `fecha_publicacion`, más una vista con el último dato
 vigente.

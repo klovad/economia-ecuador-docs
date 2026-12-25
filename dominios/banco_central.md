@@ -26,8 +26,8 @@ Propuesta de nombres (G4): repo **`banco-central-ecuador`**, paquete
 | Remesas por parroquia | hogares | Ya perfiladas en `hogares-ecuador` (`fact_remesas_mes`). Aquí solo queda la **línea agregada** de la balanza de pagos, que se concilia contra hogares |
 | IPC, canasta, SBU | hogares | Modelo propuesto de hogares. Si este dominio deflacta algo, usa `hogares.fact_ipc_indice_mes` (base jul-2025–jun-2026 = 100, historia empalmada) y no carga otro IPC. Los índices propios (ITCER base 2018, IPX, IPM, ITI) no chocan |
 | IEM, cuadros de salarios (4.2.x) | hogares | Hogares toma el SBU del cuadro 4.2.2 (`IEMensual/m{NNNN}/IEM-422-e.xlsx`). Reparto por cuadro: los salarios son de hogares; los cuadros monetarios o externos de la IEM, si se usan, son de este dominio. Así la misma publicación no se carga dos veces |
-| Cuentas nacionales, IMAEc, MIP, petróleo | macro | Describen la producción del país, no al BCE |
-| Finanzas públicas | pendiente (agente Estado) | Fuera de alcance |
+| Cuentas nacionales, IMAEc, MIP, petróleo | produccion (G17) | Describen la producción del país, no al BCE |
+| Finanzas públicas | gobierno (G17) | Otro agente económico |
 
 ## Fuentes (todas descarga directa de `.xlsx`, sin JavaScript)
 
@@ -101,10 +101,10 @@ país, ITCER bilateral). Las regiones y agregados (`AMÉRICA`, `COMUNIDAD ANDINA
 | `fact_cuadro_periodo` | `fecha_id` × `rubro_id` × `periodicidad` (`MENSUAL`, `TRIMESTRAL`, `ANUAL`) | `valor_musd` | **Un hecho para todos los reportes jerárquicos** (BdP, PII, bienes, servicios, panoramas, oferta monetaria, composición de reservas, deuda). El trimestre usa el último día del trimestre. Lleva `estado_cifra`, `fecha_publicacion` y `numero_publicacion` (boletín o fecha del BMS) |
 | `fact_inversion_directa_rama` | `fecha_id` × `periodicidad` × `rama_bce_id` | `flujo_neto_musd` | Convertido de miles a millones al cargar (trampa 3), anotado en el `COMMENT` |
 | `fact_inversion_directa_pais` | `fecha_id` × `periodicidad` × `pais_reportado_id` | `flujo_neto_musd` | Igual; las regiones quedan con su `tipo` para no sumarlas dos veces |
-| `fact_indice_externo_mes` | `fecha_id` × `indice_externo_id` × `pais_reportado_id` (socio; `TODOS` para los efectivos) | `valor_indice` | ITCER, IPX, IPM, ITI |
+| `fact_indice_externo` | `fecha_id` × `indice_externo_id` × `pais_reportado_id` (socio; `TODOS` para los efectivos) × `periodicidad` | `valor_indice` | ITCER, IPX, IPM, ITI. El anual del ITCER se guarda como se publica (no es el promedio de los meses; BC12 en el repo) |
 
 No se cargan las columnas derivadas que el BCE agrega a algunos cuadros (variaciones,
-% del PIB): se recalculan en vistas y el PIB será de macro.
+% del PIB): se recalculan en vistas y el PIB será de produccion.
 
 ### Vistas
 
@@ -126,7 +126,7 @@ No se cargan las columnas derivadas que el BCE agrega a algunos cuadros (variaci
 | `BDP_I1` | Cuenta corriente + cuenta de capital − cuenta financiera + errores y omisiones = 0 | WARN |
 | `RI_C1` | Las reservas del panorama del BCE a fin de mes coinciden con el cuadro `RESERVAS_MENSUAL` | WARN |
 | `IED_C1` | La suma de ramas y la de países (solo `tipo = PAIS`) coinciden con la IED de la BdP | WARN |
-| `REM_X1` | Solo desde 2025-T1 (el archivo parroquial empieza en 2025-01): el crédito de remesas de la BdP coincide con la suma de los 3 meses del trimestre en `hogares.fact_remesas_mes` con `descr_tipo_transaccion = RECIBIDAS`; el débito, con `ENVIADAS`. Solo lectura sobre hogares | WARN |
+| `REM_X1` | Solo desde 2025-T1 (el archivo parroquial empieza en 2025-01): el crédito de remesas de la BdP coincide con la suma de los 3 meses del trimestre en `hogares.fact_remesas_mes` con `tipo_transaccion = RECIBIDAS`; el débito, con `ENVIADAS`. Solo lectura sobre hogares. **Implementada** (`sql/06`): coincide al centavo en 2025-III a 2026-II | WARN |
 | `GEO_P1` | El % de países con estado distinto de `RESUELTA` no sube entre corridas | WARN |
 
 ## Cruces que habilita
@@ -134,19 +134,20 @@ No se cargan las columnas derivadas que el BCE agrega a algunos cuadros (variaci
 - **Empresas:** IED por sección CIIU frente a sociedades, ventas y empleo por sección.
 - **Bancos:** oferta monetaria y reservas frente a depósitos y cartera del sistema.
 - **Hogares:** remesas de la BdP frente al detalle parroquial.
-- **Macro (cuando exista):** deuda y cuenta corriente sobre el PIB.
+- **Producción (cuando exista):** deuda y cuenta corriente sobre el PIB.
 
 ## Decisiones abiertas
 
 - ~~**BC-D1.**~~ **Aprobado el 2026-11-30** como G14 (G13 la tomó hogares para el IPC).
   `banco_central` entra a `marts_lectura` y el sector externo y monetario salieron de
-  `dominios/macro.md`.
+  `dominios/macro.md` (hoy `produccion.md`, G17).
 - **BC-D2. Revisiones.** Propuesta: el hecho guarda solo el último valor publicado; las
   revisiones quedan en staging por el CDC. Hogares hace lo mismo, así que se propone como
   **decisión global** para todos los dominios. La alternativa es guardar cada boletín en
   el hecho, con `numero_publicacion` en el grano.
 - **BC-D3. Historia.** Propuesta: cargar la serie completa que trae cada archivo (reservas
   desde 1927 anual, deuda pública desde 1996). La alternativa es empezar en 2000.
-- **BC-D4. Puente de ramas.** Propuesta: pedir `ref.puente_rama_bce_ciiu` a
-  empresas-ecuador (G3: una sola definición de clasificaciones), en lugar de mapear las 9
-  ramas dentro de `dim_rama_bce`. Hogares recomienda lo mismo.
+- ~~**BC-D4. Puente de ramas.**~~ **Resuelto el 2026-12-02:** empresas-ecuador creó
+  `ref.puente_rama_bce_ciiu` (junto con `ref.dim_pais`, `ref.alias_pais` y `ref.dim_fecha`
+  desde 1927; su migración 17, E12). La inversión directa ya está cargada con países y
+  ramas resueltos.

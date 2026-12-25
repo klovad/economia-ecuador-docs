@@ -12,9 +12,15 @@ los cruces entre dominios.
 | Cantón | `codigo_inec` | CHAR(4), DPA 2022 | `ref.dim_canton`; bancos: `marts.dim_canton.codigo_inec` |
 | Parroquia | `codigo_inec` | CHAR(6), DPA 2022 | `ref.dim_parroquia` |
 | Nombre geográfico → código | — | — | `ref.alias_geografia` (se agregan alias en empresas-ecuador) |
+| Parroquia histórica → vigente | `codigo_historico` → `codigo_vigente` | CHAR(6) | `ref.correspondencia_dpa` (solo con evidencia del INEC; lo que no está no se infiere) |
 | Actividad económica | `ciiu_codigo` | TEXT sin punto, CIIU 4.0 nacional, cualquier nivel (`A`, `A01`, ..., `A014601`) | `ref.dim_actividad`. Base INEC; los códigos que una fuente usa y el INEC no publica se registran con `origen` de esa fuente (`es_ciiu = false` para pseudo-códigos como el V030000 del SRI) |
 | Industria de cuentas nacionales | `cicn_codigo` | TEXT | `ref.dim_industria_cn` + `ref.puente_ciiu_cicn` |
+| País | `codigo_numerico` (ISO 3166-1, CHAR(3)) o `alfa3` | — | `ref.dim_pais`; nombres de las fuentes por `ref.alias_pais` y numéricos retirados por ISO por `ref.alias_codigo_pais` (regiones y agregados quedan en cada dominio) |
+| Rama de actividad del BCE | `rama_bce_norm` | TEXT normalizado | `ref.puente_rama_bce_ciiu` → sección CIIU (EXACTA / APROXIMADA) |
 | Contribuyente / empresa | `ruc` | CHAR(13) | `empresas.dim_contribuyente`; bancos: `marts.dim_entidad.ruc` |
+
+**¿Va en `ref` o en mi dominio?** En `ref` solo si la usan dos o más dominios (G18). Si la
+usa uno, va en su esquema y se mueve a `ref` cuando aparezca el segundo.
 
 **Necesito un valor nuevo en una dimensión común** (un alias de cantón, una CIIU, una
 correspondencia de parroquias 2010→2022): se agrega en empresas-ecuador como semilla +
@@ -45,11 +51,10 @@ permiten si están documentadas en el `architecture.md` del repo.
   |---|---|---|---|
   | control | `meta_<dominio>` | `meta_empresas` | ETL |
   | staging | `staging_<dominio>` | `staging_empresas` | ETL |
-  | consumo | `<dominio>` | `empresas`, `hogares`, `macro` | `marts_lectura` |
+  | consumo | `<dominio>` | `empresas`, `hogares`, `pagos` | `marts_lectura` |
   | común | `ref` | | `marts_lectura` |
-  | semántica | `llm` | | rol del LLM |
 
-  Bancos conserva `meta`, `staging` y `marts`.
+  Bancos conserva `meta`, `staging` y `marts` hasta su renombre (G20).
 - **Tablas:** `dim_*`, `fact_*`, `vw_*`, **sin prefijo de dominio**: el esquema ya lo dice
   (`empresas.dim_contribuyente`, `hogares.fact_pobreza_periodo`).
 - **Columnas:** en español, `snake_case`, sin abreviaturas crípticas, con sufijo de unidad
@@ -108,4 +113,6 @@ Reglas mínimas en todo repo:
   usuario `analista`). Cada repo le otorga `USAGE`/`SELECT` solo sobre su esquema de
   consumo, en su `sql/01`. Nunca sobre `staging_*` ni `meta_*`.
 - No se tocan los esquemas de otro dominio desde un repo que no es su dueño.
-- El futuro LLM solo ve vistas `llm.*`, con `statement_timeout`.
+- El futuro asistente tendrá un rol propio de solo lectura, con permiso vista por vista
+  sobre `<dominio>.vw_*` y `statement_timeout` (G16). Nunca sobre datos personales ni
+  microdatos de encuestas.

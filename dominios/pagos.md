@@ -25,7 +25,7 @@ Banred y cada entidad, bajo sigilo bancario y LOPDP, y no entra al ecosistema.
 |---|---|---|
 | Reservas, panoramas, oferta monetaria | banco_central | G14 |
 | Saldos, cartera, depósitos y tasas por entidad | bancos | Ya en producción |
-| PIB | macro (planificado) | Aquí solo la razón al PIB que **publica** el BCE |
+| PIB | produccion (planificado) | Aquí solo la razón al PIB que **publica** el BCE |
 
 ## Fuentes
 
@@ -66,7 +66,7 @@ Banred y cada entidad, bajo sigilo bancario y LOPDP, y no entra al ecosistema.
   a depósitos y cartera del mismo tipo de entidad (`marts.dim_entidad.tipo_entidad`).
 - **banco_central:** el BCE como ordenante del sector público en el SPI frente al panorama
   del BCE.
-- **macro**, cuando exista: pagos sobre el PIB con una sola definición de PIB.
+- **produccion**, cuando exista: pagos sobre el PIB con una sola definición de PIB.
 
 ## Pendiente
 

@@ -17,7 +17,7 @@ semanal. Se analiza en [`benchmark-analisis`](../../benchmark-analisis), que sol
 - **Cómo lo leen los demás:** en la misma base, `JOIN` directo contra `marts.*`. El grupo
   `marts_lectura` de bancos es el rol de lectura de todo el ecosistema.
 - **Pendiente para bancos:** el volumen de crédito por actividad económica de Superbancos
-  (G10). Sirve para cruzar crédito × CIIU con empresas y con el VAB de macro.
+  (G10). Sirve para cruzar crédito × CIIU con empresas y con el VAB de produccion.
 - **Pendiente para bancos (2026-11-02):** al cruzar con la DPA 2026 del INEC (`ref.dim_canton`)
   aparecen dos cosas: `marts.dim_canton` conserva `9001` LAS GOLONDRINAS, de la DPA 2012
   (ya no existe), y no tiene el cantón nuevo `1413` SEVILLA DON BOSCO (Morona Santiago).
