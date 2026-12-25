@@ -25,7 +25,7 @@ Aplican a todos los repos. Las decisiones propias de cada repo están en su
 | G18 | **Una tabla va en `ref` solo si la usan dos o más dominios**; si la usa uno, vive en su esquema. Por esta regla salen `puente_rama_bce_ciiu` (→ `banco_central`) y `dim_industria_cn` y `puente_ciiu_cicn`, hoy vacías (→ `produccion`). Las dimensiones de valor reportado (`dim_ubicacion_reportada`, `dim_pais_reportado`) se quedan en cada dominio | `ref` estaba guardando tablas de un solo consumidor. Lo reportado conserva el literal de cada fuente, así que no es común | 2026-12-24 |
 | G19 | **`ref` pasa a un repo propio, `ref-ecuador`**, dueño único del esquema `ref`, sus semillas y sus alias. **Mientras no exista, el dueño sigue siendo empresas-ecuador (G3)** | Cuatro dominios dependen de `ref`; pedirle cada cambio al repo de empresas mezcla dos responsabilidades | 2026-12-24 |
 | G20 | **Bancos usará `ref`** para fecha, cantón y provincia en lugar de sus copias, y al final `meta`/`staging`/`marts` pasarán a `meta_bancos`/`staging_bancos`/`bancos`, con vistas temporales que mantengan los nombres viejos (reemplaza la excepción de G4) | Es el único dominio sin llaves hacia `ref`. Va al final porque está en producción y lo leen benchmark-analisis y Power BI | 2026-12-24 |
-| G21 | **El código común (`nucleo/`) pasa a un paquete compartido** en lugar de copiarse en cada repo | Hay cuatro copias; `meta.py` y `red.py` siguen iguales, pero otras ya difieren entre repos y una corrección no llega a las demás | 2026-12-24 |
+| G21 | **El código común está en el paquete [`nucleo-ecuador`](https://github.com/klovad/nucleo-ecuador)**, con versión fija en cada repo, en lugar de copiarse. Lo usan Banco Central, hogares y pagos; falta empresas. Bancos conserva el suyo | Había cuatro copias y algunas ya diferían: una corrección no llegaba a las demás. La versión fija evita que un cambio del paquete rompa un repo sin que nadie lo decida | 2026-12-24 |
 
 ## Plan de aplicación de G16–G21
 
@@ -36,6 +36,7 @@ paso esté hecho.
 - [ ] 2. Publicar los repositorios en GitHub. Hecho para la documentación, Banco Central,
   hogares y pagos (2026-12-24); falta empresas-ecuador, que tiene cambios sin commitear.
 - [ ] 3. Crear `ref-ecuador` y mover las tres tablas de un solo consumidor (G18, G19).
-- [ ] 4. Crear el paquete común (G21) y la CI de empresas, hogares y pagos.
+- [ ] 4. Paquete común (G21) y CI. Hecho para Banco Central, hogares y pagos (2026-12-25);
+  falta empresas.
 - [ ] 5. Conectar bancos a `ref` y después renombrar sus esquemas (G20).
 - [ ] 6. Crear `produccion` y después `gobierno` (G17).

@@ -1,11 +1,16 @@
 # Crear un repo de dominio nuevo
 
-Plantilla: **empresas-ecuador** (`../empresas-ecuador`). Ejemplo con `hogares-ecuador`:
-paquete `hogares_ecuador` y esquemas `meta_hogares`, `staging_hogares` y `hogares`.
+Plantilla: **pagos-ecuador** (`../pagos-ecuador`), el más pequeño. Ejemplo con
+`hogares-ecuador`: paquete `hogares_ecuador` y esquemas `meta_hogares`, `staging_hogares` y
+`hogares`.
+
+El código común no se copia: viene del paquete
+[`nucleo-ecuador`](https://github.com/klovad/nucleo-ecuador) (G21), con versión fija en
+`pyproject.toml`.
 
 1. **Copiar el esqueleto:**
    - `pyproject.toml`, `.python-version`, `.gitattributes`, `.env.example` y `.gitignore`;
-   - `src/<paquete>/{cli.py, __main__.py, migrate.py, config/, nucleo/, fuentes/base.py,
+   - `src/<paquete>/{cli.py, __main__.py, config/, nucleo/__init__.py,
      fuentes/__init__.py}`;
    - `sql/01_schema_meta.sql` y `sql/admin/rol_consumo.sql`;
    - `tests/` y `.github/workflows/`.
@@ -16,8 +21,8 @@ paquete `hogares_ecuador` y esquemas `meta_hogares`, `staging_hogares` y `hogare
    valor, se agrega allá.
 4. **Renombrar:**
    - el paquete, la CLI y la variable `<PAQUETE>_HOME`;
-   - los esquemas en `sql/01`, `config/settings.py` (`SCHEMA_*`) y `migrate.py` (el
-     registro va en `meta_<dominio>.schema_migrations`);
+   - los esquemas en `sql/01` y el nombre del dominio en `config/settings.py`
+     (`Dominio.desde_entorno`), de donde salen los demás;
    - los permisos de `sql/01` a `marts_lectura`: solo el esquema de consumo del dominio.
 5. **Documentación del repo** (misma estructura que empresas-ecuador):
 

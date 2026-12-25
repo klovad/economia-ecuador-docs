@@ -17,6 +17,7 @@ repositorio por tema.
 | [`hogares-ecuador`](https://github.com/klovad/hogares-ecuador) | Población, empleo, inflación, salarios, canasta, remesas, bonos y censo | `hogares` | En uso |
 | [`banco-central-ecuador`](https://github.com/klovad/banco-central-ecuador) | Reservas, dinero en circulación, balanza de pagos, deuda externa, inversión y comercio por país | `banco_central` | En uso |
 | [`pagos-ecuador`](https://github.com/klovad/pagos-ecuador) | Transferencias interbancarias (SPI), cámaras de compensación y pago directo | `pagos` | En uso |
+| [`nucleo-ecuador`](https://github.com/klovad/nucleo-ecuador) | Código que comparten los demás; se instala solo | — | En uso |
 | `produccion-ecuador` | PIB, actividad mensual, relaciones entre industrias, petróleo | `produccion` | [Planificado](dominios/produccion.md) |
 | `gobierno-ecuador` | Ingresos, gasto y presupuesto público | `gobierno` | [Planificado](dominios/gobierno.md) |
 
