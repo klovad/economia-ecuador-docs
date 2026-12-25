@@ -1,4 +1,4 @@
-# Dominio gobierno: traspaso
+# Dominio gobierno
 
 **Planificado** (G17). El sector público como agente económico: qué recauda, en qué gasta y
 cuánto debe. Todavía no hay fuentes perfiladas; ⚠️ = no confirmado.
@@ -24,4 +24,4 @@ cuánto debe. Todavía no hay fuentes perfiladas; ⚠️ = no confirmado.
 1. Perfilar una muestra real de cada archivo del MEF.
 2. Definir la cobertura (Presupuesto General del Estado o sector público no financiero): son
    universos distintos y no se suman.
-3. Proponer el modelo y esperar la aprobación.
+3. Definir el modelo antes de escribir la DDL.

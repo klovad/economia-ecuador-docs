@@ -1,4 +1,4 @@
-# Dominio hogares y personas: traspaso
+# Dominio hogares y personas
 
 Levantamiento al **2026-11-02**, con URLs verificadas ese día (HTTP 200; se revisaron las
 cabeceras reales de los CSV de BCE, MIES e IESS). Abreviaturas y convenciones como en

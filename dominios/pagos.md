@@ -1,6 +1,6 @@
 # Dominio Pagos: SPI, pago directo y los sistemas de pago del BCE
 
-**Estado:** dominio **creado** el 2026-12-16 (G15). Repo [`pagos-ecuador`](../../pagos-ecuador):
+**Estado:** dominio **creado** el 2026-12-16 (G15). Repo [`pagos-ecuador`](https://github.com/klovad/pagos-ecuador):
 migraciones `01`–`06` aplicadas en la base compartida y cuatro fuentes cargadas. El detalle
 vigente está en `../pagos-ecuador/docs/` (`architecture.md`, `decisiones.md`,
 `fuentes/`); este documento resume y enlaza.
@@ -13,7 +13,8 @@ Pagos Interbancarios (SPI), la Cámara de Compensación Especializada (CCE), el 
 montos de SCI, cámara de cheques, SPL y recaudación que publica el portal.
 
 Nombres (G4): repo **`pagos-ecuador`**, paquete `pagos_ecuador`, esquemas `meta_pagos`,
-`staging_pagos` y **`pagos`** (consumo). Repo aparte de banco-central-ecuador (G15).
+`staging_pagos` y **`pagos`** (consumo). Repo aparte de banco-central-ecuador
+(G15).
 
 **Solo datos públicos.** Lo más fino es día × cuenta de la entidad en el BCE. El detalle
 por persona (ordenante, beneficiario, cédula) solo existe en archivos operativos del BCE,

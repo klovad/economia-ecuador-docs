@@ -1,4 +1,4 @@
-# Asistente LLM sobre los datos del ecosistema: traspaso
+# Asistente LLM sobre los datos del ecosistema
 
 **No tiene esquema propio** (G16): lee las vistas `<dominio>.vw_*` de cada dominio.
 

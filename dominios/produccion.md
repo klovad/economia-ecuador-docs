@@ -1,4 +1,4 @@
-# Dominio producción: traspaso
+# Dominio producción
 
 **Planificado.** Junto con [gobierno](gobierno.md) reemplaza al antiguo dominio `macro`
 (G17). Mide lo que produce el país: cuentas nacionales, actividad mensual, relaciones

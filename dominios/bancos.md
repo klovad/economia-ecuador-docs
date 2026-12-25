@@ -1,7 +1,7 @@
 # Dominio bancos
 
-**Repo:** [`benchmark-bancos`](../../benchmark-bancos), en producción y con actualización
-semanal. Se analiza en [`benchmark-analisis`](../../benchmark-analisis), que solo lee.
+**Repo:** [`benchmark-bancos`](https://github.com/klovad/benchmark-financiero), en producción y con actualización
+semanal. Se analiza en [`benchmark-analisis`](https://github.com/klovad/benchmark-financiero-analisis), que solo lee.
 
 - **Fuentes:**
   - Superbancos: CAPCOL de bancos privados y Banca Pública, y Boletín Financiero;

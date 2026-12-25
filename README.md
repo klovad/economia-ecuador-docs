@@ -1,41 +1,118 @@
-# economia-ecuador-docs
+# Datos económicos del Ecuador
 
-Documentación central del ecosistema de datos económicos públicos del Ecuador. **No tiene
-código.** Es el punto de partida para cualquier sesión que trabaje en un dominio nuevo
-(producción, gobierno, asistente) o que necesite cruzar dominios.
+Este proyecto reúne datos públicos del Ecuador (bancos, empresas, hogares, Banco Central y
+pagos) en **una sola base de datos**, limpios y conectados entre sí. Permite responder
+preguntas que cruzan temas, por ejemplo cómo se mueven las remesas frente al crédito de un
+cantón.
 
-**Objetivo:** modelar los agentes económicos del país (bancos, empresas, hogares, Banco Central, gobierno)
-con datos públicos, a nivel micro y macro, para analizar cómo interactúan y cómo un sector
-impacta a otro y al bienestar. A largo plazo, responder preguntas sobre la situación del
-país con un LLM open source.
+Este repositorio **no tiene código**: explica cómo encaja todo. El código está en un
+repositorio por tema.
 
-## Repositorios
+## 1. Qué datos hay
 
-Todos comparten **una base Postgres** (`benchmark_cartera_depositos`), cada uno en sus
-esquemas (`arquitectura_global.md`).
-
-| Repo | Dominio | Estado (2026-11-02) | Esquemas de consumo |
+| Repositorio | Qué contiene | Esquema en la base | Estado |
 |---|---|---|---|
-| [`benchmark-bancos`](../benchmark-bancos) | Sistema financiero: cartera, depósitos, tasas, EEFF | En producción; actualización semanal | `marts` |
-| [`empresas-ecuador`](../empresas-ecuador) | Empresas + **dimensiones comunes (`ref`)** | `ref` cargado (DPA 2026, CIIU INEC); fase 1 completa: catastro RUC y series mensuales del SRI, ranking y directorio de Supercias, compras públicas de SERCOP | `empresas`, `ref` |
-| [`hogares-ecuador`](../hogares-ecuador) | Personas y hogares | Esqueleto y `sql/01` aplicados; fuentes P1 perfiladas; fase 1 implementada (2026-11-30): población, remesas, bonos MIES, Registro Social, SBU (IEM), canasta, **IPC (G13)**, ENEMDU anual y diciembre con indicadores, censo 2022 agregado. Pendiente: pedidos a `ref` (`docs/roadmap.md`) | `hogares` |
-| `produccion-ecuador` | Cuentas nacionales, IMAEc, matriz insumo-producto, VAB cantonal, petróleo | Planificado (G17): [`dominios/produccion.md`](dominios/produccion.md) | `produccion` |
-| `gobierno-ecuador` | Ingresos, gasto, presupuesto y deuda del sector público | Planificado (G17): [`dominios/gobierno.md`](dominios/gobierno.md) | `gobierno` |
-| `ref-ecuador` | Dimensiones comunes: fecha, territorio, CIIU, países y sus alias | Planificado (G19); hoy `ref` lo mantiene empresas-ecuador | `ref` |
-| [`banco-central-ecuador`](../banco-central-ecuador) | El BCE como agente (reservas, panoramas, oferta monetaria) y el país frente al resto del mundo (balanza de pagos, deuda externa, IED) | Dominio **aprobado** (G14, 2026-11-30); cargadas reservas, reporte monetario, balanza de pagos (BdP, PII, bienes), deuda externa, inversión directa, tipo de cambio real, precios de comercio exterior, detalle de la BdP, movimiento de la deuda, divisas negociadas y comercio por países (países y ramas resueltos contra `ref`); modelo en `docs/modelo.md` | `banco_central` |
-| [`pagos-ecuador`](../pagos-ecuador) | Sistemas de pago del BCE (SPI, CCE, SCI, CCC, SPL) y pago directo | Dominio creado (G15, 2026-12-16); cargados SPI diario por sector ordenante y beneficiario desde 2002 (con rechazos), pago directo anual 2015–2024, CCE mensual e indicadores del portal; modelo en `docs/architecture.md` | `pagos` |
-| `asistente-economico` | Asistente LLM que lee las vistas de todos los dominios | Planificado: [`dominios/asistente.md`](dominios/asistente.md) | Ninguno (G16) |
+| [`benchmark-financiero`](https://github.com/klovad/benchmark-financiero) (en estos documentos, `benchmark-bancos`) | Cartera, depósitos, tasas y balances de bancos, cooperativas y mutualistas | `marts` | En uso |
+| `empresas-ecuador` | Registro de contribuyentes, estados financieros, recaudación, compras públicas y las **dimensiones comunes** | `empresas`, `ref` | En uso; publicación pendiente |
+| [`hogares-ecuador`](https://github.com/klovad/hogares-ecuador) | Población, empleo, inflación, salarios, canasta, remesas, bonos y censo | `hogares` | En uso |
+| [`banco-central-ecuador`](https://github.com/klovad/banco-central-ecuador) | Reservas, dinero en circulación, balanza de pagos, deuda externa, inversión y comercio por país | `banco_central` | En uso |
+| [`pagos-ecuador`](https://github.com/klovad/pagos-ecuador) | Transferencias interbancarias (SPI), cámaras de compensación y pago directo | `pagos` | En uso |
+| `produccion-ecuador` | PIB, actividad mensual, relaciones entre industrias, petróleo | `produccion` | [Planificado](dominios/produccion.md) |
+| `gobierno-ecuador` | Ingresos, gasto y presupuesto público | `gobierno` | [Planificado](dominios/gobierno.md) |
 
-## Documentos
+## 2. Cómo funciona
 
-| Tema | Documento |
+Todos los repositorios siguen el mismo camino, en cuatro pasos:
+
+```
+1. Descargar      archivo oficial, sin tocar            data/raw/ (no se publica)
+2. Limpiar        datos con tipo, sin duplicados        staging_<tema>
+3. Revisar        reglas de calidad; un error grave     meta_<tema>
+                  impide publicar
+4. Publicar       tablas listas para consultar          <tema>
+```
+
+Palabras que se repiten en los documentos:
+
+| Término | Significado |
 |---|---|
-| Una base, esquemas por capa y dominio (medallón), portabilidad | [`arquitectura_global.md`](arquitectura_global.md) |
-| Llaves comunes, convenciones de nombres, metadatos y calidad mínima (**obligatorio**) | [`contrato_integracion.md`](contrato_integracion.md) |
-| Decisiones que aplican a todos los repos | [`decisiones_globales.md`](decisiones_globales.md) |
-| Cómo crear un repo de dominio nuevo | [`nuevo_repo.md`](nuevo_repo.md) |
-| Fuentes y modelo sugerido por dominio | [`dominios/`](dominios/) |
+| **Dominio** | Un tema con su repositorio y su esquema (bancos, hogares…) |
+| **Esquema** | Una carpeta de tablas dentro de la base |
+| **Hecho** (`fact_*`) | Tabla con las mediciones: montos, conteos, índices |
+| **Dimensión** (`dim_*`) | Tabla que describe: fechas, cantones, países, actividades |
+| **Vista** (`vw_*`) | Consulta ya preparada, lo más fácil de usar para empezar |
+| **`ref`** | Dimensiones que comparten varios dominios; permiten cruzarlos |
 
+El detalle está en [`arquitectura_global.md`](arquitectura_global.md).
 
-3. Al cerrar un hito, actualizar la tabla "Repositorios" de este README y el
-   `dominios/<dominio>.md` correspondiente.
+## 3. Cómo ponerlo en marcha
+
+**Necesitas:** Windows, macOS o Linux, [Git](https://git-scm.com/),
+[uv](https://docs.astral.sh/uv/) y PostgreSQL 17.
+
+**Paso 1. Clonar los repositorios en la misma carpeta.** El primero se clona con el nombre
+`benchmark-bancos`, que es como lo citan los documentos:
+
+```powershell
+git clone https://github.com/klovad/benchmark-financiero.git benchmark-bancos
+git clone https://github.com/klovad/hogares-ecuador.git
+git clone https://github.com/klovad/banco-central-ecuador.git
+git clone https://github.com/klovad/pagos-ecuador.git
+```
+
+`empresas-ecuador` crea las dimensiones comunes que usan los demás y **todavía no está
+publicado**. Hasta entonces se puede leer el código y correr las pruebas de hogares, Banco
+Central y pagos, pero no cargar sus datos en una base nueva.
+
+**Paso 2. Crear la base y el usuario.** Se hace una sola vez, desde `benchmark-bancos`,
+siguiendo su [Quickstart](https://github.com/klovad/benchmark-financiero#quickstart).
+Cambia ahí la contraseña de ejemplo por una propia.
+
+**Paso 3. Preparar cada repositorio.** Dentro de su carpeta:
+
+```powershell
+uv sync                    # instala lo necesario
+copy .env.example .env     # luego edita .env con la contraseña del paso 2
+```
+
+**Paso 4. Cargar los datos, en este orden.** Cada uno necesita a los anteriores:
+
+| Orden | Repositorio | Comandos |
+|---|---|---|
+| 1 | `benchmark-bancos` | los de su Quickstart |
+| 2 | `empresas-ecuador` | `uv run empresas-ecuador migrate`, `… ref`, `… actualizar` |
+| 3 | `hogares-ecuador` | `uv run hogares-ecuador migrate`, `… actualizar` |
+| 4 | `banco-central-ecuador` | `uv run banco-central-ecuador migrate`, `… actualizar` |
+| 5 | `pagos-ecuador` | `uv run pagos-ecuador migrate`, `… actualizar` |
+
+`migrate` crea las tablas y `actualizar` descarga y carga lo nuevo. Se pueden repetir sin
+duplicar datos.
+
+**Paso 5. Consultar.** Por ejemplo, las reservas internacionales de los últimos seis meses:
+
+```sql
+SELECT d.fecha, r.*
+FROM banco_central.vw_reservas_mes r
+JOIN ref.dim_fecha d USING (fecha_id)
+ORDER BY d.fecha DESC
+LIMIT 6;
+```
+
+Cada tabla y columna tiene su descripción, unidad y fuente guardadas en la misma base.
+
+## 4. Dónde leer más
+
+| Si quieres… | Lee |
+|---|---|
+| entender la base y sus esquemas | [`arquitectura_global.md`](arquitectura_global.md) |
+| saber con qué columnas se cruzan los temas y qué reglas cumplen todos | [`contrato_integracion.md`](contrato_integracion.md) |
+| saber por qué se hizo así y qué falta | [`decisiones_globales.md`](decisiones_globales.md) |
+| conocer las fuentes de cada tema | [`dominios/`](dominios/) |
+| agregar un tema nuevo | [`nuevo_repo.md`](nuevo_repo.md) |
+
+## Origen de los datos
+
+Todos los datos vienen de fuentes públicas: Banco Central del Ecuador, INEC, SRI,
+Superintendencia de Compañías, Superintendencia de Bancos, SEPS, SERCOP, Registro Social y
+Ministerio de Inclusión. Este proyecto no es oficial ni representa a esas instituciones. Los
+archivos descargados no se publican aquí.

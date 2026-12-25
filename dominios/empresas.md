@@ -1,6 +1,6 @@
 # Dominio empresas
 
-**Repo:** [`empresas-ecuador`](../../empresas-ecuador). Ahí están el detalle y el estado
+**Repo:** [`empresas-ecuador`](https://github.com/klovad/empresas-ecuador). Ahí están el detalle y el estado
 vigente: `docs/fuentes_datos.md`, `docs/architecture.md`, `docs/roadmap.md`.
 
 Esquemas: `meta_empresas` y `staging_empresas` (internos), `empresas` y `ref` (consumo).

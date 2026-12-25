@@ -1,6 +1,6 @@
 # Dominio Banco Central: el BCE como agente y el país frente al resto del mundo
 
-**Estado:** dominio **aprobado** el 2026-11-30 (G14). Repo [`banco-central-ecuador`](../../banco-central-ecuador)
+**Estado:** dominio **aprobado** el 2026-11-30 (G14). Repo [`banco-central-ecuador`](https://github.com/klovad/banco-central-ecuador)
 creado: esqueleto y `sql/01` aplicados en la base compartida. El detalle vigente del modelo
 está en `../banco-central-ecuador/docs/modelo.md` y los perfiles en `docs/fuentes/`; este
 documento resume y enlaza.
