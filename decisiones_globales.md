@@ -33,8 +33,8 @@ Una decisión de esta lista no cambia nada en la base hasta que su
 paso esté hecho.
 
 - [x] 1. Registrar las decisiones y actualizar esta documentación (2026-12-24).
-- [ ] 2. Commitear los cambios pendientes de empresas-ecuador y crear los remotos: solo
-  benchmark-bancos tiene uno.
+- [ ] 2. Publicar los repositorios en GitHub. Hecho para la documentación, Banco Central,
+  hogares y pagos (2026-12-24); falta empresas-ecuador, que tiene cambios sin commitear.
 - [ ] 3. Crear `ref-ecuador` y mover las tres tablas de un solo consumidor (G18, G19).
 - [ ] 4. Crear el paquete común (G21) y la CI de empresas, hogares y pagos.
 - [ ] 5. Conectar bancos a `ref` y después renombrar sus esquemas (G20).
